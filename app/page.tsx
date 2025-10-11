@@ -1,6 +1,31 @@
 "use client";
+
 import React, { useState } from "react";
 import { en2th, th2en } from "@/components/keymap";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Keyboard Type Fixer — ตัวแปลงพิมพ์ผิดแป้น (EN ↔ TH)",
+  description:
+    "เครื่องมือแปลงข้อความที่พิมพ์ผิดแป้นอัตโนมัติ เช่น l;ylfu → สวัสดี | รองรับ EN ↔ TH ด้วย Next.js + Tailwind",
+  openGraph: {
+    title: "Keyboard Type Fixer — ตัวแปลงพิมพ์ผิดแป้น (EN ↔ TH)",
+    description:
+      "แปลงข้อความพิมพ์ผิดแป้นอัตโนมัติ (EN ↔ TH) เช่น l;ylfu → สวัสดี โดย Next.js + Tailwind",
+    url: "https://typefixer.pargorn.com",
+    siteName: "Keyboard Type Fixer",
+    // images: [
+    //   {
+    //     url: "https://typefixer.pargorn.com/og-image.png",
+    //     width: 1200,
+    //     height: 630,
+    //     alt: "Keyboard Type Fixer Preview",
+    //   },
+    // ],
+    locale: "th_TH",
+    type: "website",
+  },
+};
 
 export default function Page() {
   const [input, setInput] = useState("");
@@ -8,7 +33,8 @@ export default function Page() {
   const [mode, setMode] = useState<"auto" | "en2th" | "th2en">("auto");
 
   function detectDirection(text: string): "en2th" | "th2en" | "none" {
-    let thCount = 0, enLike = 0;
+    let thCount = 0,
+      enLike = 0;
     for (const ch of text) {
       if (/\p{Script=Thai}/u.test(ch)) thCount++;
       if (/[A-Za-z0-9\[\];',.\/\\=\-]/.test(ch)) enLike++;
@@ -45,7 +71,7 @@ export default function Page() {
           <span className="text-gray-700">เช่น</span> <code>l;ylfu → สวัสดี</code>
         </p>
 
-        {/* Mode buttons */}
+        {/* ปุ่มเลือกโหมด */}
         <div className="flex flex-wrap justify-center gap-2 mb-4">
           {(["auto", "en2th", "th2en"] as const).map((m) => (
             <button
@@ -62,7 +88,7 @@ export default function Page() {
           ))}
         </div>
 
-        {/* Input area */}
+        {/* Input */}
         <textarea
           className="w-full h-40 sm:h-48 border border-gray-300 rounded-2xl p-4 text-base resize-none focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all"
           placeholder="พิมพ์ข้อความที่ลืมเปลี่ยนภาษา เช่น l;ylfu หรือ สวัสดี"
@@ -70,7 +96,7 @@ export default function Page() {
           onChange={(e) => setInput(e.target.value)}
         />
 
-        {/* Convert Button */}
+        {/* ปุ่มแปลง */}
         <div className="flex justify-center mt-4">
           <button
             onClick={handleConvert}
@@ -93,7 +119,6 @@ export default function Page() {
           />
         </div>
 
-        {/* Footer */}
         <div className="text-center mt-6 text-xs text-gray-400">
           © 2025 <span className="font-semibold text-gray-500">TypeFixer</span> — built with ❤️ using Next.js + Tailwind
         </div>
